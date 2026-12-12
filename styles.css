@@ -213,6 +213,12 @@ a {
   font-size: 2rem;
 }
 
+.round-schedule-section h2 {
+  margin: 0;
+  color: var(--navy-dark);
+  font-size: 2rem;
+}
+
 .booth-grid {
   display: grid;
   gap: 24px;
@@ -301,6 +307,118 @@ a {
 
 .booth-details .safety dt {
   color: #664600;
+}
+
+.round-schedule-section {
+  padding: 48px 0 64px;
+  border-top: 1px solid #cfd9e5;
+  background: #ffffff;
+}
+
+.schedule-intro {
+  margin: 12px 0 24px;
+  color: var(--muted);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.schedule-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.schedule-table {
+  width: 100%;
+  min-width: 480px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 1.05rem;
+  text-align: center;
+}
+
+.schedule-table caption {
+  padding: 16px;
+  border-bottom: 1px solid var(--border);
+  background: #eaf2f9;
+  color: var(--navy-dark);
+  font-size: 1.1rem;
+  font-weight: 800;
+  caption-side: top;
+}
+
+.schedule-table th,
+.schedule-table td {
+  height: 64px;
+  padding: 10px 8px;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.schedule-table th:last-child,
+.schedule-table td:last-child {
+  border-right: 0;
+}
+
+.schedule-table thead th {
+  background: var(--navy);
+  color: #ffffff;
+  font-weight: 800;
+}
+
+.schedule-table tbody th {
+  background: #edf3f8;
+  color: var(--navy-dark);
+  font-weight: 800;
+}
+
+.schedule-table tbody tr:nth-child(even) td {
+  background: #f8fafc;
+}
+
+.schedule-table tbody tr:last-child th,
+.schedule-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.operating-info {
+  display: grid;
+  gap: 12px;
+  margin: 24px 0 0;
+}
+
+.operating-info div {
+  display: flex;
+  min-height: 72px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 18px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #f8fafc;
+}
+
+.operating-info dt {
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.operating-info dd {
+  margin: 0;
+  color: var(--navy-dark);
+  font-size: 1.35rem;
+  font-weight: 900;
+}
+
+.lunch-note {
+  margin: 16px 0 0;
+  padding: 14px 16px;
+  border-left: 5px solid #e2ad24;
+  background: #fff8dc;
+  color: #664600;
+  font-weight: 700;
 }
 
 .sr-only {
@@ -468,6 +586,15 @@ a {
 
   .booth-details {
     min-height: 420px;
+  }
+
+  .operating-info {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .operating-info div {
+    align-items: flex-start;
+    flex-direction: column;
   }
 
   .schedule-list {
