@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#970d24">
+    <title>2026 쀼디니 학교 축제</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <svg class="paper-grain" aria-hidden="true" width="100%" height="100%">
+      <filter id="paper-texture">
+        <feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="3" stitchTiles="stitch"/>
+        <feColorMatrix type="saturate" values="0"/>
+      </filter>
+      <rect width="100%" height="100%" filter="url(#paper-texture)"/>
+    </svg>
+    <a class="skip-link" href="#home">본문으로 바로가기</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="#home" aria-label="쀼디니 학교 축제 홈">쀼디니<span>학교 축제</span></a>
+        <button class="menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false" hidden>
+          <span aria-hidden="true">☰</span> 메뉴 열기
+        </button>
+        <nav id="main-nav" aria-label="주 메뉴">
+          <a class="nav-home" href="#home" aria-current="page">홈</a>
+          <button type="button" data-preparing>시간표</button>
+          <button type="button" data-preparing>부스 안내</button>
+          <button type="button" data-preparing>회차 시간표</button>
+          <button type="button" data-preparing>오시는 길</button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="home" tabindex="-1">
+      <section class="hero" aria-labelledby="festival-title">
+        <div class="framed-art" aria-hidden="true">
+          <span class="frame-corner corner-top-left">❦</span>
+          <span class="frame-corner corner-top-right">❦</span>
+          <span class="frame-corner corner-bottom-left">❦</span>
+          <span class="frame-corner corner-bottom-right">❦</span>
+          <svg viewBox="0 0 240 290" class="flower-painting">
+            <defs>
+              <radialGradient id="painting-light">
+                <stop stop-color="#525242"/>
+                <stop offset="1" stop-color="#1c2924"/>
+              </radialGradient>
+              <linearGradient id="vase-gold" x2="1" y2=".3">
+                <stop stop-color="#75583b"/>
+                <stop offset=".5" stop-color="#d5bb84"/>
+                <stop offset="1" stop-color="#887045"/>
+              </linearGradient>
+              <g id="painted-flower">
+                <ellipse cy="-10" rx="8" ry="12" fill="currentColor"/>
+                <ellipse cy="-10" rx="8" ry="12" fill="currentColor" transform="rotate(72)"/>
+                <ellipse cy="-10" rx="8" ry="12" fill="currentColor" transform="rotate(144)"/>
+                <ellipse cy="-10" rx="8" ry="12" fill="currentColor" transform="rotate(216)"/>
+                <ellipse cy="-10" rx="8" ry="12" fill="currentColor" transform="rotate(288)"/>
+                <circle r="5" fill="#d9b45a"/>
+                <circle r="2" fill="#705132"/>
+              </g>
+            </defs>
+            <path fill="url(#painting-light)" d="M0 0h240v290H0z"/>
+            <ellipse cx="123" cy="265" rx="72" ry="10" fill="#111e19" opacity=".6"/>
+            <g stroke="#78855a" stroke-width="3" fill="none">
+              <path d="M122 218Q89 129 69 92M121 215Q129 121 153 62M123 215Q168 139 183 123M120 210Q77 176 52 158M123 210Q103 116 111 46"/>
+            </g>
+            <g fill="#667650">
+              <ellipse cx="94" cy="151" rx="8" ry="24" transform="rotate(-42 94 151)"/>
+              <ellipse cx="141" cy="155" rx="8" ry="26" transform="rotate(36 141 155)"/>
+              <ellipse cx="151" cy="113" rx="7" ry="20" transform="rotate(45 151 113)"/>
+              <ellipse cx="105" cy="92" rx="7" ry="19" transform="rotate(-30 105 92)"/>
+              <ellipse cx="74" cy="177" rx="7" ry="20" transform="rotate(-64 74 177)"/>
+            </g>
+            <use href="#painted-flower" transform="translate(68 91) rotate(-18)" color="#bb695b"/>
+            <use href="#painted-flower" transform="translate(153 66) scale(.8)" color="#b3bfca"/>
+            <use href="#painted-flower" transform="translate(111 48) scale(.65)" color="#e9d9b5"/>
+            <use href="#painted-flower" transform="translate(181 124) rotate(20) scale(.9)" color="#d5b887"/>
+            <use href="#painted-flower" transform="translate(52 158) scale(.65)" color="#adb9ca"/>
+            <use href="#painted-flower" transform="translate(111 130) rotate(12)" color="#f0dfbd"/>
+            <use href="#painted-flower" transform="translate(144 183) scale(.65)" color="#b9635b"/>
+            <path d="M99 205h46l-5 12q21 40-17 47-38-7-23-47z" fill="url(#vase-gold)"/>
+            <ellipse cx="122" cy="205" rx="23" ry="5" fill="#d5bb84"/>
+            <path d="M103 235q19 12 37 0M109 250q14 7 27 0" fill="none" stroke="#745836" stroke-width="2"/>
+          </svg>
+        </div>
+        <h1 id="festival-title"><span class="year">2026</span><span class="festival-name">쀼디니 학교 축제</span></h1>
+        <p class="event-date"><time datetime="2026-12-12">2026. 12. 12.(토)</time><span>10:00~15:00</span></p>
+        <div class="countdown-panel">
+          <p id="festival-status" class="countdown-label" role="status">축제 시작까지</p>
+          <div id="countdown" class="countdown" role="group" aria-label="축제 시작까지 남은 시간">
+            <div><span id="days" class="countdown-number">00</span><span class="countdown-unit">일</span></div>
+            <div><span id="hours" class="countdown-number">00</span><span class="countdown-unit">시</span></div>
+            <div><span id="minutes" class="countdown-number">00</span><span class="countdown-unit">분</span></div>
+            <div><span id="seconds" class="countdown-number">00</span><span class="countdown-unit">초</span></div>
+          </div>
+        </div>
+        <noscript><p>카운트다운과 메뉴 안내를 사용하려면 JavaScript를 켜 주세요.</p></noscript>
+        <svg class="cloud-border" aria-hidden="true" viewBox="0 0 1440 180" preserveAspectRatio="none">
+          <path d="M0 90Q30 25 100 65Q155 0 210 50Q285 10 320 65Q380 15 450 60Q510 0 570 60Q640 15 700 65Q770 0 835 55Q900 10 945 60Q1010 5 1080 60Q1140 10 1200 55Q1265 0 1325 60Q1390 20 1440 75V180H0Z" fill="#e1ddcc"/>
+          <path d="M0 115Q50 55 110 100Q175 40 230 100Q300 55 360 110Q415 60 480 105Q545 40 610 100Q675 65 735 110Q800 40 860 100Q930 60 990 110Q1055 45 1120 100Q1180 60 1240 105Q1310 40 1370 100Q1410 70 1440 100V180H0Z" fill="#f4efdf"/>
+          <path d="M0 145Q70 100 145 140Q230 95 310 150Q390 105 465 145Q550 100 625 150Q710 105 790 145Q875 100 960 150Q1040 105 1120 145Q1205 100 1280 150Q1370 105 1440 145V180H0Z" fill="#e6ece3"/>
+        </svg>
+      </section>
+
+      <div class="festival-details">
+        <svg class="landscape" aria-hidden="true" viewBox="0 0 1440 1000" preserveAspectRatio="none">
+          <path d="M0 320Q190 450 410 380T800 350T1150 370T1440 320V1000H0Z" fill="#849c7e"/>
+          <path d="M0 450Q180 320 420 510T820 470T1210 430T1440 470V1000H0Z" fill="#54765b"/>
+          <path d="M0 590Q240 460 470 650T900 580T1440 570V1000H0Z" fill="#335943"/>
+          <path d="M0 770Q180 680 380 780T790 750T1200 720T1440 760V1000H0Z" fill="#244934"/>
+          <path d="M0 890Q320 650 740 810T1440 870V1000H0Z" fill="#6c8450"/>
+          <g fill="#163b2a" opacity=".8">
+            <path d="M30 590l-32 120h64zM75 650l-36 130h72zM120 620l-40 150h80zM180 720l-35 130h70zM1350 570l-42 160h84zM1410 620l-36 145h72zM1290 650l-32 130h64zM1240 730l-30 110h60z"/>
+          </g>
+        </svg>
+        <section id="live-banner" class="live-banner" aria-label="지금 진행 중인 행사" role="status" hidden>
+          <span class="live-dot" aria-hidden="true"></span>
+          <p id="live-event"></p>
+        </section>
+
+        <section class="shortcuts" aria-labelledby="shortcuts-title">
+          <h2 id="shortcuts-title">메뉴 바로가기</h2>
+          <div class="shortcut-grid">
+            <button class="shortcut-card" type="button" data-preparing>
+              <span class="card-symbol" aria-hidden="true">◷</span><span>시간표</span><span class="card-arrow" aria-hidden="true">↗</span>
+            </button>
+            <button class="shortcut-card" type="button" data-preparing>
+              <span class="card-symbol" aria-hidden="true">⚑</span><span>부스 안내</span><span class="card-arrow" aria-hidden="true">↗</span>
+            </button>
+            <button class="shortcut-card" type="button" data-preparing>
+              <span class="card-symbol" aria-hidden="true">▦</span><span>회차 시간표</span><span class="card-arrow" aria-hidden="true">↗</span>
+            </button>
+            <button class="shortcut-card" type="button" data-preparing>
+              <span class="card-symbol" aria-hidden="true">⌖</span><span>오시는 길</span><span class="card-arrow" aria-hidden="true">↗</span>
+            </button>
+          </div>
+        </section>
+
+        <div class="application">
+          <button class="apply-button" type="button" data-preparing>체험 신청하기 <span aria-hidden="true">→</span></button>
+        </div>
+        <div class="rose rose-left" aria-hidden="true">❦</div>
+        <div class="rose rose-right" aria-hidden="true">❦</div>
+      </div>
+    </main>
+  </body>
+</html>
