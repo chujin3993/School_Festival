@@ -303,6 +303,86 @@ a {
   color: #664600;
 }
 
+.directions-section {
+  padding: 48px 0 64px;
+}
+
+.directions-section h2,
+.visit-guide h2,
+.campus-map h2 {
+  margin: 0 0 24px;
+  color: var(--navy-dark);
+  font-size: 2rem;
+}
+
+.campus-map {
+  margin-bottom: 40px;
+}
+
+.map-placeholder {
+  min-height: 220px;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  border: 2px dashed #91a8bd;
+  border-radius: 14px;
+  background: #edf3f8;
+  color: var(--muted);
+  text-align: center;
+  font-weight: 800;
+}
+
+.location-grid {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.location-card {
+  min-height: 112px;
+  display: flex;
+  align-items: center;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-left: 8px solid #316c9d;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 6px 18px rgba(18, 63, 109, 0.07);
+}
+
+.location-card h3 {
+  margin: 0;
+  color: var(--navy-dark);
+  font-size: 1.25rem;
+  line-height: 1.35;
+}
+
+.visit-guide {
+  padding-top: 8px;
+}
+
+.guide-list {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guide-list li {
+  min-height: 96px;
+  display: flex;
+  align-items: center;
+  padding: 20px;
+  border: 1px solid #c7d7e7;
+  border-radius: 12px;
+  background: #eef5fb;
+  color: var(--navy-dark);
+  font-weight: 800;
+}
+
 .site-footer {
   border-top: 1px solid #cfd9e5;
   background: #ffffff;
@@ -351,6 +431,18 @@ a {
 
   .booth-details {
     min-height: 420px;
+  }
+
+  .location-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .guide-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .map-placeholder {
+    min-height: 280px;
   }
 }
 
