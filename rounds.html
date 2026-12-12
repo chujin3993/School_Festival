@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123f6d">
+  <title>회차 시간표 | 마소고등학교 축제</title>
+  <meta name="description" content="네 체험 부스의 공통 회차 시간표와 운영 정보">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">본문으로 바로가기</a>
+
+  <header class="site-header" id="top">
+    <nav class="nav container" aria-label="주요 메뉴">
+      <a class="brand" href="index.html" aria-label="마소고등학교 축제 홈">
+        <span class="brand-mark" aria-hidden="true">마소</span>
+        <span>축제 안내</span>
+      </a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="main-menu">
+        <span class="menu-button-icon" aria-hidden="true"></span>
+        <span>메뉴</span>
+      </button>
+      <ul class="nav-menu" id="main-menu">
+        <li><a href="index.html">홈</a></li>
+        <li><a href="timetable.html">시간표</a></li>
+        <li><a href="booths.html">부스 안내</a></li>
+        <li><a href="rounds.html" aria-current="page">회차 시간표</a></li>
+        <li><a href="directions.html">오시는 길</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="container hero-content">
+        <p class="eyebrow">마소고등학교 축제</p>
+        <h1 id="page-title">회차 시간표</h1>
+        <p>네 체험 부스의 회차와 운영 시간을 확인하세요.</p>
+      </div>
+    </section>
+
+    <section class="round-schedule-section" id="schedule" aria-labelledby="schedule-title">
+      <div class="container">
+        <h2 id="schedule-title">회차 시간표</h2>
+        <p class="schedule-intro">요리·스마트팜·영상·AI 체험 부스는 아래 회차를 함께 운영합니다.</p>
+        <div class="schedule-table-wrap" role="region" aria-labelledby="schedule-title" tabindex="0">
+          <table class="schedule-table">
+            <caption>네 부스 공통 회차 시간표</caption>
+            <thead>
+              <tr>
+                <th scope="col">차수</th>
+                <th scope="col">회차</th>
+                <th scope="col">시작</th>
+                <th scope="col">종료</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" rowspan="4">1차</th>
+                <td>1</td>
+                <td><time datetime="10:20">10:20</time></td>
+                <td><time datetime="10:45">10:45</time></td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td><time datetime="10:50">10:50</time></td>
+                <td><time datetime="11:15">11:15</time></td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td><time datetime="11:20">11:20</time></td>
+                <td><time datetime="11:45">11:45</time></td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td><time datetime="11:50">11:50</time></td>
+                <td><time datetime="12:15">12:15</time></td>
+              </tr>
+              <tr>
+                <th scope="row" rowspan="3">2차</th>
+                <td>1</td>
+                <td><time datetime="13:10">13:10</time></td>
+                <td><time datetime="13:35">13:35</time></td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td><time datetime="13:40">13:40</time></td>
+                <td><time datetime="14:05">14:05</time></td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td><time datetime="14:10">14:10</time></td>
+                <td><time datetime="14:35">14:35</time></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <dl class="operating-info" aria-label="회차 운영 정보">
+          <div><dt>회차당 체험 시간</dt><dd>25분</dd></div>
+          <div><dt>회차 사이 휴식</dt><dd>5분</dd></div>
+          <div><dt>회차당 정원</dt><dd>20명</dd></div>
+        </dl>
+        <p class="lunch-note">점심시간은 회차 사이의 5분 휴식과 구분되는 별도의 시간입니다.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container"><p>마소고등학교 축제 회차 시간표</p></div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

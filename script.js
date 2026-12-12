@@ -22,78 +22,112 @@ function currentTime() {
   return time;
 }
 
-const status = document.getElementById("festival-status");
-const countdown = document.getElementById("countdown");
-const banner = document.getElementById("live-banner");
-const liveEvent = document.getElementById("live-event");
-const digits = ["days", "hours", "minutes", "seconds"].map((id) => document.getElementById(id));
+function initializeHome() {
+  const status = document.getElementById("festival-status");
+  const countdown = document.getElementById("countdown");
+  const banner = document.getElementById("live-banner");
+  const liveEvent = document.getElementById("live-event");
+  const digits = ["days", "hours", "minutes", "seconds"].map((id) => document.getElementById(id));
 
-function setText(element, text) {
-  if (element.textContent !== text) element.textContent = text;
-}
-
-function updateFestival() {
-  const now = currentTime();
-  const before = now < FESTIVAL_START;
-  const during = now >= FESTIVAL_START && now < FESTIVAL_END;
-  setText(status, before ? "축제 시작까지" : during ? "축제 진행 중" : "축제가 종료되었습니다");
-  countdown.hidden = !before;
-  if (before) {
-    const remaining = Math.ceil((FESTIVAL_START - now) / 1000);
-    const values = [
-      Math.floor(remaining / 86400),
-      Math.floor((remaining % 86400) / 3600),
-      Math.floor((remaining % 3600) / 60),
-      remaining % 60,
-    ];
-    values.forEach((value, index) => setText(digits[index], String(value).padStart(2, "0")));
+  function setText(element, text) {
+    if (element.textContent !== text) element.textContent = text;
   }
-  banner.hidden = !during;
-  if (during) {
-    const minutes = (now - FESTIVAL_START) / 60000;
-    const event = schedule.find((item) => minutes >= item.start && minutes < item.end);
-    setText(liveEvent, `지금 진행 중: ${event.title} (${event.place})`);
+
+  function updateFestival() {
+    const now = currentTime();
+    const before = now < FESTIVAL_START;
+    const during = now >= FESTIVAL_START && now < FESTIVAL_END;
+    setText(status, before ? "축제 시작까지" : during ? "축제 진행 중" : "축제가 종료되었습니다");
+    countdown.hidden = !before;
+    if (before) {
+      const remaining = Math.ceil((FESTIVAL_START - now) / 1000);
+      const values = [
+        Math.floor(remaining / 86400),
+        Math.floor((remaining % 86400) / 3600),
+        Math.floor((remaining % 3600) / 60),
+        remaining % 60,
+      ];
+      values.forEach((value, index) => setText(digits[index], String(value).padStart(2, "0")));
+    }
+    banner.hidden = !during;
+    if (during) {
+      const minutes = (now - FESTIVAL_START) / 60000;
+      const event = schedule.find((item) => minutes >= item.start && minutes < item.end);
+      setText(liveEvent, `지금 진행 중: ${event.title} (${event.place})`);
+    }
   }
-}
 
-const menuToggle = document.querySelector(".menu-toggle");
-const nav = document.getElementById("main-nav");
-const mobile = window.matchMedia("(max-width: 767px)");
+  const menuToggle = document.querySelector(".menu-toggle");
+  const nav = document.getElementById("main-nav");
+  const mobile = window.matchMedia("(max-width: 767px)");
 
-function setMenu(open) {
-  nav.hidden = mobile.matches && !open;
-  menuToggle.setAttribute("aria-expanded", String(open));
-  menuToggle.innerHTML = `<span aria-hidden="true">${open ? "×" : "☰"}</span> 메뉴 ${open ? "닫기" : "열기"}`;
-}
-
-function syncMenu() {
-  const focusWillHide = mobile.matches ? nav.contains(document.activeElement) : document.activeElement === menuToggle;
-  menuToggle.hidden = !mobile.matches;
-  setMenu(false);
-  if (focusWillHide) {
-    (mobile.matches ? menuToggle : nav.querySelector("a")).focus();
+  function setMenu(open) {
+    nav.hidden = mobile.matches && !open;
+    menuToggle.setAttribute("aria-expanded", String(open));
+    menuToggle.innerHTML = `<span aria-hidden="true">${open ? "×" : "☰"}</span> 메뉴 ${open ? "닫기" : "열기"}`;
   }
-}
 
-menuToggle.addEventListener("click", () => setMenu(menuToggle.getAttribute("aria-expanded") !== "true"));
-mobile.addEventListener("change", syncMenu);
-nav.querySelector("a").addEventListener("click", () => {
-  setMenu(false);
-  document.getElementById("home").focus();
-});
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && mobile.matches && menuToggle.getAttribute("aria-expanded") === "true") {
+  function syncMenu() {
+    const focusWillHide = mobile.matches ? nav.contains(document.activeElement) : document.activeElement === menuToggle;
+    menuToggle.hidden = !mobile.matches;
     setMenu(false);
-    menuToggle.focus();
+    if (focusWillHide) {
+      (mobile.matches ? menuToggle : nav.querySelector("a")).focus();
+    }
   }
-});
-document.querySelectorAll("[data-preparing]").forEach((button) => {
-  button.addEventListener("click", () => window.alert("준비중입니다."));
-});
 
-syncMenu();
-updateFestival();
-window.setInterval(updateFestival, 1000);
-document.addEventListener("visibilitychange", () => {
-  if (!document.hidden) updateFestival();
-});
+  menuToggle.addEventListener("click", () => setMenu(menuToggle.getAttribute("aria-expanded") !== "true"));
+  mobile.addEventListener("change", syncMenu);
+  nav.querySelector(".nav-home").addEventListener("click", () => {
+    setMenu(false);
+    document.getElementById("home").focus();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && mobile.matches && menuToggle.getAttribute("aria-expanded") === "true") {
+      setMenu(false);
+      menuToggle.focus();
+    }
+  });
+  document.querySelectorAll("[data-preparing]").forEach((button) => {
+    button.addEventListener("click", () => window.alert("준비중입니다."));
+  });
+
+  syncMenu();
+  updateFestival();
+  window.setInterval(updateFestival, 1000);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) updateFestival();
+  });
+}
+
+function initializePageMenu() {
+  const menuButton = document.querySelector(".menu-button");
+  const menu = document.querySelector(".nav-menu");
+
+  menuButton.addEventListener("click", () => {
+    const isOpen = menuButton.getAttribute("aria-expanded") === "true";
+    menuButton.setAttribute("aria-expanded", String(!isOpen));
+    menu.classList.toggle("is-open", !isOpen);
+  });
+
+  menu.addEventListener("click", (event) => {
+    if (event.target.closest("a")) {
+      menuButton.setAttribute("aria-expanded", "false");
+      menu.classList.remove("is-open");
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && menu.classList.contains("is-open")) {
+      menuButton.setAttribute("aria-expanded", "false");
+      menu.classList.remove("is-open");
+      menuButton.focus();
+    }
+  });
+}
+
+if (document.getElementById("home")) {
+  initializeHome();
+} else {
+  initializePageMenu();
+}

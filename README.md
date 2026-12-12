@@ -1,6 +1,14 @@
 # ms-highschool-festival
 마소고등학교의 축제 웹사이트입니다.
 
+## 페이지 구성
+
+홈 화면은 `index.html`이며, 네 메뉴는 `timetable.html`(시간표),
+`booths.html`(부스 안내), `rounds.html`(회차 시간표),
+`directions.html`(오시는 길)로 연결됩니다. 각 페이지의 메뉴에서 홈과 다른
+페이지로 이동할 수 있습니다. 홈의 체험 신청 버튼만 준비중 안내를 유지합니다.
+홈 디자인은 `style.css`, 메뉴 페이지 디자인은 `styles.css`를 사용합니다.
+
 ## 홈 화면 실행
 
 `index.html`을 브라우저로 직접 열거나, Copilot 앱에서 저장소 실행 설정을
@@ -14,3 +22,7 @@
 `script.js` 맨 위의 `TEST_NOW`를 `"2026-12-12T10:20:00+09:00"`처럼 지정하면
 해당 시각에 고정하여 화면을 확인할 수 있습니다. 시간대를 생략해도 한국
 시간으로 처리합니다. 실제 시각으로 돌아가려면 `null`로 바꾸세요.
+
+## 확인 명령
+
+관련 테스트는 `python -m unittest discover -s tests -p "test_*.py"`로 실행합니다.
