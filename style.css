@@ -1,0 +1,101 @@
+:root {
+  color-scheme: light;
+  --paper: #fff8e8;
+  --ink: #263b2d;
+  --red: #970d24;
+  --gold: #dfc48a;
+  --serif: "바탕", "Batang", "Songti SC", Georgia, serif;
+  font-family: "맑은 고딕", "Apple SD Gothic Neo", sans-serif;
+  color: var(--ink);
+  background: var(--red);
+  font-synthesis: none;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; font-size: 18px; line-height: 1.6; }
+button, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+button { font: inherit; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid #ffda78; outline-offset: 5px; }
+.festival-details :focus-visible { outline-color: #970d24; }
+.paper-grain { position: fixed; inset: 0; z-index: 5; pointer-events: none; opacity: .065; }
+.skip-link { position: fixed; top: 12px; left: 12px; padding: 12px 20px; background: var(--paper); color: var(--red); z-index: 10; transform: translateY(-160%); }
+.skip-link:focus { transform: translateY(0); }
+.site-header { color: var(--paper); background: var(--red); }
+.header-inner { max-width: 1220px; margin: auto; padding: 18px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; border-bottom: 1px solid #ffffff35; }
+.brand { font-family: var(--serif); font-size: 24px; font-weight: 700; letter-spacing: 1px; }
+.brand span { display: block; font-family: "맑은 고딕", sans-serif; font-size: 12px; letter-spacing: 3px; }
+.menu-toggle { min-height: 48px; padding: 8px 12px; border: 1px solid var(--gold); background: transparent; color: var(--paper); font-size: 16px; }
+.menu-toggle span { margin-right: 6px; }
+nav { display: flex; flex-direction: column; width: 100%; gap: 4px; }
+nav a, nav button { text-align: left; padding: 12px 16px; min-height: 48px; border: 1px solid transparent; background: transparent; color: var(--paper); font-weight: 700; }
+nav .nav-home { border-color: var(--gold); }
+nav a:hover { background: #72091b; }
+main { margin: auto; }
+.hero { position: relative; isolation: isolate; overflow: hidden; color: var(--paper); text-align: center; padding: 36px 20px 120px; background: radial-gradient(ellipse at 50% 25%, #b11b31, transparent 65%), var(--red); }
+.hero::before, .hero::after { content: ""; position: absolute; z-index: -1; width: 360px; height: 150px; top: 230px; border: 1px solid #f8e7c17a; border-radius: 50%; transform: rotate(-30deg); }
+.hero::before { left: -240px; }
+.hero::after { right: -240px; transform: rotate(30deg); }
+.framed-art { position: relative; width: 182px; margin: 0 auto 24px; padding: 9px; border: 8px ridge #c5a25c; background: #5d4524; outline: 2px solid #e4c889; box-shadow: 0 8px 20px #4c061969, inset 0 0 0 2px #f6dda0; transform: rotate(-2deg); }
+.flower-painting { display: block; width: 100%; border: 2px solid #d7b778; }
+.frame-corner { position: absolute; z-index: 1; color: #ebd19a; font: 38px/1 Georgia, serif; text-shadow: 1px 2px #6b4a20; }
+.corner-top-left { top: -18px; left: -17px; transform: rotate(-45deg); }
+.corner-top-right { top: -18px; right: -17px; transform: rotate(45deg); }
+.corner-bottom-left { bottom: -18px; left: -17px; transform: rotate(-135deg); }
+.corner-bottom-right { bottom: -18px; right: -17px; transform: rotate(135deg); }
+h1 { position: relative; margin: 0; font-family: var(--serif); font-weight: 400; }
+.year { display: block; font: italic 24px/1.5 Georgia, serif; letter-spacing: 5px; margin-bottom: 10px; color: #ffe4af; }
+.festival-name { display: block; font-family: "맑은 고딕", "Apple SD Gothic Neo", sans-serif; font-size: clamp(38px, 8.4vw, 110px); font-weight: 700; line-height: 1.35; letter-spacing: -2px; word-break: keep-all; text-shadow: 0 2px 1px #6b051c; }
+.event-date { display: flex; flex-direction: column; gap: 2px; margin: 20px 0; font-size: 18px; font-weight: 700; }
+.event-date span { color: #ffe4af; }
+.countdown-panel { max-width: 440px; margin: auto; padding: 16px 12px; border-top: 1px solid var(--gold); border-bottom: 1px solid var(--gold); background: #650b1b40; }
+.countdown-label { margin: 0; font-size: 20px; font-weight: 700; }
+.countdown { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 12px; }
+.countdown > div { display: flex; flex-direction: column; border-right: 1px solid #dfc48a75; }
+.countdown > div:last-child { border: 0; }
+.countdown-number { font-size: clamp(30px, 7vw, 44px); font-family: Georgia, serif; font-variant-numeric: tabular-nums; line-height: 1.25; }
+.countdown-unit { margin-top: 4px; font-size: 16px; color: #ffe4af; }
+.cloud-border { position: absolute; bottom: -1px; left: 0; width: 100%; height: 95px; pointer-events: none; }
+.festival-details { position: relative; isolation: isolate; overflow: hidden; padding: 24px 20px 80px; background: linear-gradient(#e6ece3, #dae5db 28%, #b6cbb7 65%, #748656); }
+.landscape { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+.live-banner { position: relative; display: flex; align-items: center; gap: 12px; max-width: 800px; margin: 0 auto 30px; padding: 18px 20px; border: 1px solid #7d1730; background: var(--paper); box-shadow: 5px 5px 0 #263b2d26; }
+.live-banner p { margin: 0; font-size: 18px; font-weight: 700; overflow-wrap: anywhere; }
+.live-dot { width: 9px; height: 9px; flex-shrink: 0; border-radius: 50%; background: var(--red); }
+.shortcuts { position: relative; max-width: 860px; margin: 0 auto; }
+h2 { width: fit-content; margin: 0 auto 24px; padding: 6px 16px; font-family: "맑은 고딕", "Apple SD Gothic Neo", sans-serif; font-size: 28px; font-weight: 700; letter-spacing: -1px; background: #fff8e8eb; }
+.shortcut-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.shortcut-card { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 28px 14px; min-height: 160px; border: 0; background: var(--paper); color: var(--red); text-align: center; font-size: 18px; font-weight: 700; box-shadow: 5px 6px 0 #193f292e; }
+.shortcut-card::before { content: ""; position: absolute; inset: 7px; border: 1px dashed #85735c; pointer-events: none; }
+.shortcut-card:nth-child(odd) { transform: rotate(-1deg); }
+.shortcut-card:nth-child(even) { transform: rotate(1deg); }
+.card-symbol { font-size: 30px; line-height: 1; font-weight: 400; color: #596643; }
+.card-arrow { position: absolute; bottom: 12px; right: 16px; font-size: 20px; color: #596643; }
+.shortcut-card:hover { background: #f4e7cb; }
+.application { position: relative; max-width: 580px; margin: 32px auto 0; }
+.apply-button { width: 100%; display: flex; justify-content: center; align-items: center; gap: 24px; min-height: 76px; padding: 18px 24px; border: 4px double var(--gold); color: var(--paper); background: var(--red); font-size: 24px; font-weight: 700; box-shadow: 6px 7px 0 #173b2a40; }
+.apply-button:hover { background: #730a1d; }
+.apply-button span { font-size: 28px; }
+.rose { position: absolute; bottom: -65px; z-index: -1; font: 200px/1 Georgia, serif; color: #8a1730; text-shadow: 3px 4px #e1b585, -6px -3px #3b603d; pointer-events: none; }
+.rose-left { left: -55px; transform: rotate(25deg); }
+.rose-right { right: -55px; transform: rotate(-25deg); }
+
+@media (min-width: 768px) {
+  .header-inner { padding: 20px 32px; }
+  .brand span { display: inline; margin-left: 12px; font-size: 14px; letter-spacing: 1px; }
+  nav { flex-direction: row; width: auto; gap: 6px; }
+  nav a, nav button { padding: 10px 14px; font-size: 16px; }
+  .hero { padding: 42px 32px 155px; }
+  .framed-art { width: 220px; margin-bottom: 22px; border-width: 10px; }
+  .hero::before, .hero::after { width: 650px; height: 240px; top: 270px; }
+  .hero::before { left: -330px; }
+  .hero::after { right: -330px; }
+  .event-date { flex-direction: row; justify-content: center; gap: 24px; font-size: 20px; }
+  .cloud-border { height: 130px; }
+  .festival-details { padding: 30px 40px 100px; }
+  h2 { font-size: 36px; margin-bottom: 32px; }
+  .shortcut-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+  .shortcut-card { min-height: 170px; font-size: 22px; }
+  .application { margin-top: 40px; }
+  .rose { font-size: 270px; bottom: -80px; }
+}

@@ -1,6 +1,7 @@
 from html.parser import HTMLParser
 from pathlib import Path
 import unittest
+from urllib.parse import urlsplit
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -56,6 +57,93 @@ class DirectionsPageTests(unittest.TestCase):
         for text in forbidden:
             with self.subTest(text=text):
                 self.assertNotIn(text, self.directions)
+
+
+class PageParser(HTMLParser):
+    def __init__(self, page):
+        super().__init__()
+        self.in_nav = False
+        self.nav_links = []
+        self.shortcuts = []
+        self.links = []
+        self.ids = set()
+        self.times = []
+        self.booths = 0
+        self.preparing_buttons = 0
+        self.feed(page)
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        classes = attrs.get("class", "").split()
+        if "id" in attrs:
+            self.ids.add(attrs["id"])
+        if tag == "nav":
+            self.in_nav = True
+        if tag == "a" and "href" in attrs:
+            self.links.append(attrs["href"])
+            if self.in_nav and "brand" not in classes:
+                self.nav_links.append(attrs["href"])
+            if "shortcut-card" in classes:
+                self.shortcuts.append(attrs["href"])
+        if tag in ("link", "script"):
+            self.links.append(attrs.get("href", attrs.get("src", "")))
+        if tag == "time":
+            self.times.append(attrs.get("datetime", ""))
+        if tag == "article" and "booth-card" in classes:
+            self.booths += 1
+        if tag == "button" and "data-preparing" in attrs:
+            self.preparing_buttons += 1
+
+    def handle_endtag(self, tag):
+        if tag == "nav":
+            self.in_nav = False
+
+
+class IntegratedNavigationTests(unittest.TestCase):
+    def setUp(self):
+        self.pages = {
+            name: PageParser((ROOT / name).read_text(encoding="utf-8"))
+            for name in (
+                "index.html", "timetable.html", "booths.html",
+                "rounds.html", "directions.html",
+            )
+        }
+
+    def test_every_page_menu_and_home_shortcuts_link_to_real_pages(self):
+        expected = list(self.pages)
+        for name, parser in self.pages.items():
+            with self.subTest(page=name):
+                destinations = [
+                    urlsplit(link).path or name for link in parser.nav_links
+                ]
+                self.assertEqual(expected, destinations)
+        self.assertEqual(expected[1:], self.pages["index.html"].shortcuts)
+        self.assertEqual(1, self.pages["index.html"].preparing_buttons)
+
+    def test_links_assets_and_fragment_targets_exist(self):
+        for name, parser in self.pages.items():
+            for link in parser.links:
+                with self.subTest(page=name, link=link):
+                    target = urlsplit(link)
+                    self.assertFalse(target.scheme or target.netloc)
+                    path = target.path or name
+                    self.assertTrue((ROOT / path).is_file())
+                    if target.fragment:
+                        self.assertIn(target.fragment, self.pages[path].ids)
+
+    def test_separated_pages_preserve_booths_and_all_session_times(self):
+        self.assertEqual(4, self.pages["booths.html"].booths)
+        self.assertEqual(
+            [
+                "10:20", "10:45", "10:50", "11:15", "11:20", "11:45",
+                "11:50", "12:15", "13:10", "13:35", "13:40", "14:05",
+                "14:10", "14:35",
+            ],
+            self.pages["rounds.html"].times,
+        )
+        for name in ("timetable.html", "booths.html", "rounds.html", "directions.html"):
+            with self.subTest(page=name):
+                self.assertEqual(0, self.pages[name].preparing_buttons)
 
 
 if __name__ == "__main__":
