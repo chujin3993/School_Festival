@@ -45,8 +45,11 @@ class DirectionsPageTests(unittest.TestCase):
         self.assertIn("학부모 참관이 가능합니다.", self.directions)
 
     def test_navigation_links_to_directions_page(self):
-        self.assertIn('href="directions.html"', self.index)
-        self.assertIn('href="directions.html"', self.directions)
+        timetable = (ROOT / "timetable.html").read_text(encoding="utf-8")
+        for page in (self.index, self.directions, timetable):
+            with self.subTest(page=page[:40]):
+                self.assertIn('href="directions.html"', page)
+        self.assertIn('href="timetable.html"', self.directions)
 
     def test_application_does_not_offer_experience_application(self):
         forbidden = ("신청하기", "체험 신청", "신청 링크")
